@@ -1,0 +1,46 @@
+# Alternative configuration for 6GB+ VRAM GPUs
+
+model:
+  vision_encoder: "google/vit-base-patch16-224-in21k"
+  text_decoder: "gpt2"
+  freeze_vision: false  # Fine-tune vision encoder
+  image_size: 224
+
+data:
+  train_path: "data/dataset_train.jsonl"
+  val_path: "data/dataset_val.jsonl"
+  max_ascii_length: 1024
+
+training:
+  # Larger batch size for better GPUs
+  batch_size: 8
+  gradient_accumulation: 2  # Effective batch size = 16
+  
+  # Optimization
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_epochs: 50
+  
+  # Memory optimization
+  mixed_precision: "fp16"
+  gradient_checkpointing: true
+  
+  # Data loading
+  num_workers: 8
+  
+  # Checkpointing
+  checkpoint_dir: "models/checkpoints"
+  save_every_n_epochs: 5
+  
+  # Logging
+  use_wandb: false
+  wandb_project: "pokeglyph"
+  wandb_entity: null
+
+generation:
+  max_length: 1024
+  temperature: 0.7
+  top_p: 0.9
+  num_beams: 2
+  do_sample: true

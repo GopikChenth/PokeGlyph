@@ -1,0 +1,48 @@
+# Training configuration for RTX 3090 (24GB VRAM)
+# Optimized for maximum performance on high-end GPU - HEAVY MODEL
+
+model:
+  vision_encoder: "google/vit-large-patch16-224"  # ViT-Large (307M params)
+  text_decoder: "gpt2-medium"  # GPT-2 Medium (355M params) - 3x larger than gpt2
+  freeze_vision: false  # Unfreeze vision encoder - full fine-tuning!
+  image_size: 224
+
+data:
+  train_path: "data/dataset_train.jsonl"
+  val_path: "data/dataset_val.jsonl"
+  max_ascii_length: 512  # Increased for GPT-2 Medium (supports 1024)
+
+training:
+  # Large batch size for 3090
+  batch_size: 16  # Reduced slightly for larger model
+  gradient_accumulation: 2  # Effective batch = 32
+  
+  # Optimization
+  learning_rate: 2.0e-5  # Lower LR for larger model stability
+  weight_decay: 0.01
+  warmup_ratio: 0.15  # More warmup for heavy model
+  max_epochs: 75  # More epochs to fully utilize capacity
+  
+  # Use FP16 for faster training
+  mixed_precision: "fp16"
+  gradient_checkpointing: true  # Enable for larger model to save VRAM
+  
+  # Data loading - use multiple workers for speed
+  num_workers: 8
+  
+  # Checkpointing
+  checkpoint_dir: "models/checkpoints"
+  save_every_n_epochs: 5
+  
+  # Logging
+  use_wandb: false
+  wandb_project: "pokeglyph-3090"
+  wandb_entity: null
+
+# Generation settings
+generation:
+  max_length: 512  # Match increased max_ascii_length
+  temperature: 0.7
+  top_p: 0.9
+  num_beams: 1
+  do_sample: true

@@ -1,0 +1,20 @@
+# PokéGlyph Training Dependencies for RTX 3090
+# Install with: pip install -r requirements.txt
+
+# Deep Learning Framework
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Transformers and NLP
+transformers>=4.30.0
+
+# Image Processing
+pillow>=9.0.0
+opencv-python-headless>=4.8.0
+
+# Configuration and Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Optional but recommended
+numpy>=1.24.0

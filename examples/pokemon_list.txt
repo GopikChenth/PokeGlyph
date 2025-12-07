@@ -1,0 +1,28 @@
+# Example Pokémon list for batch generation
+# One Pokémon name per line
+
+pikachu
+charizard
+bulbasaur
+squirtle
+mewtwo
+eevee
+gengar
+dragonite
+gyarados
+alakazam
+machamp
+lucario
+garchomp
+rayquaza
+greninja
+umbreon
+espeon
+snorlax
+mew
+lugia
+ho-oh
+celebi
+jirachi
+darkrai
+arceus

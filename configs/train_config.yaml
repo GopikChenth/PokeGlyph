@@ -1,0 +1,48 @@
+# Training configuration for VisionToASCII model
+# Optimized for 4GB VRAM GPUs
+
+model:
+  vision_encoder: "google/vit-base-patch16-224-in21k"  # ViT-Base pretrained
+  text_decoder: "gpt2"  # GPT-2 Small (124M params)
+  freeze_vision: true  # Freeze vision encoder to save VRAM
+  image_size: 224
+
+data:
+  train_path: "data/dataset_train.jsonl"
+  val_path: "data/dataset_val.jsonl"
+  max_ascii_length: 300  # 512 max positions - 197 vision tokens - safety margin = 300
+
+training:
+  # Batch size and accumulation
+  batch_size: 4  # Small batch size for 4GB VRAM
+  gradient_accumulation: 4  # Effective batch size = 4 * 4 = 16
+  
+  # Optimization
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_epochs: 50
+  
+  # Memory optimization
+  mixed_precision: "fp16"  # Use FP16 mixed precision
+  gradient_checkpointing: true  # Enable gradient checkpointing
+  
+  # Data loading
+  num_workers: 0  # Set to 0 for Windows compatibility
+  
+  # Checkpointing
+  checkpoint_dir: "models/checkpoints"
+  save_every_n_epochs: 5
+  
+  # Logging
+  use_wandb: false  # Set to true to enable Weights & Biases logging
+  wandb_project: "pokeglyph"
+  wandb_entity: null
+
+# Generation settings (for inference)
+generation:
+  max_length: 300  # Match max_ascii_length
+  temperature: 0.7
+  top_p: 0.9
+  num_beams: 1
+  do_sample: true
